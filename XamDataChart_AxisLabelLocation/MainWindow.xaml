@@ -1,0 +1,52 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XamDataChart_AxisLabelLocation"
+        xmlns:ig="http://schemas.infragistics.com/xaml" x:Class="XamDataChart_AxisLabelLocation.MainWindow"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="11*"/>
+        </Grid.RowDefinitions>
+
+        <ig:XamDataChart x:Name="DataChart" Margin="2,35,1.6,2" Grid.RowSpan="2" >
+            <ig:XamDataChart.DataContext>
+                <local:SimpleDataCollection/>
+            </ig:XamDataChart.DataContext>
+            <ig:XamDataChart.Axes>
+                <!--チャート上部に表示されている X 軸ラベル-->
+                <ig:CategoryXAxis x:Name="xmXAxis" ItemsSource="{Binding}" Label="{}{Label}" >
+                    <ig:CategoryXAxis.LabelSettings >
+                        <ig:AxisLabelSettings Location="OutsideTop" Extent="35" />
+                    </ig:CategoryXAxis.LabelSettings>
+                </ig:CategoryXAxis>
+
+                <!--チャート右側に表示されている Y 軸ラベル-->
+                <ig:NumericYAxis x:Name="xmYAxis1" MinimumValue="0"  MaximumValue="10">
+                    <ig:NumericYAxis.LabelSettings >
+                        <ig:AxisLabelSettings Location="OutsideRight" Extent="20" />
+                    </ig:NumericYAxis.LabelSettings>
+                </ig:NumericYAxis>
+                
+            </ig:XamDataChart.Axes>
+            <ig:XamDataChart.Series>
+
+                <!--Y 軸が表示されているシリーズ-->
+                <ig:LineSeries ItemsSource="{Binding}" ValueMemberPath="Value1"  
+                                        XAxis="{Binding ElementName=xmXAxis}" 
+                                        YAxis="{Binding ElementName=xmYAxis1}">
+                </ig:LineSeries>
+
+                <!--Y 軸が表示されているシリーズ-->
+                <ig:LineSeries ItemsSource="{Binding}" ValueMemberPath="Value2"  
+                                        XAxis="{Binding ElementName=xmXAxis}" 
+                                        YAxis="{Binding ElementName=xmYAxis2}">
+                </ig:LineSeries>
+            </ig:XamDataChart.Series>
+        </ig:XamDataChart>
+    </Grid>
+</Window>
